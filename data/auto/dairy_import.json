@@ -49,23 +49,6 @@
  },
  "records": [
   {
-   "month": "2023-11",
-   "hs": "040110",
-   "name": "우유 (지방 1% 이하)",
-   "category": "우유·멸균유",
-   "import_ton": 0.0,
-   "import_kusd": 0.2,
-   "usd_per_ton": null,
-   "subs": [
-    {
-     "code": "지방분이 전 중량의 100분의 1 이하인 것",
-     "name": "지방분이 전 중량의 100분의 1 이하인 것",
-     "import_ton": 0.0,
-     "usd_per_ton": null
-    }
-   ]
-  },
-  {
    "month": "2023-12",
    "hs": "040110",
    "name": "우유 (지방 1% 이하)",
@@ -661,23 +644,6 @@
    ]
   },
   {
-   "month": "2023-11",
-   "hs": "040120",
-   "name": "우유 (지방 1~6%, 멸균유 대부분)",
-   "category": "우유·멸균유",
-   "import_ton": 3206.3,
-   "import_kusd": 2678.0,
-   "usd_per_ton": 835.2,
-   "subs": [
-    {
-     "code": "지방분이 전 중량의 100분의 1 초과 100분의 6 이하인 것",
-     "name": "지방분이 전 중량의 100분의 1 초과 100분의 6 이하인 것",
-     "import_ton": 3206.3,
-     "usd_per_ton": 835.2
-    }
-   ]
-  },
-  {
    "month": "2023-12",
    "hs": "040120",
    "name": "우유 (지방 1~6%, 멸균유 대부분)",
@@ -1269,29 +1235,6 @@
      "name": "지방분이 전 중량의 100분의 1 초과 100분의 6 이하인 것",
      "import_ton": 5791.9,
      "usd_per_ton": 746.6
-    }
-   ]
-  },
-  {
-   "month": "2023-11",
-   "hs": "040210",
-   "name": "탈지분유 (지방 1.5% 이하)",
-   "category": "분유",
-   "import_ton": 940.4,
-   "import_kusd": 2577.1,
-   "usd_per_ton": 2740.6,
-   "subs": [
-    {
-     "code": "기타",
-     "name": "기타",
-     "import_ton": 0.0,
-     "usd_per_ton": null
-    },
-    {
-     "code": "탈지(脫脂)분유",
-     "name": "탈지(脫脂)분유",
-     "import_ton": 940.3,
-     "usd_per_ton": 2740.0
     }
    ]
   },
@@ -2097,29 +2040,6 @@
      "name": "탈지(脫脂)분유",
      "import_ton": 362.5,
      "usd_per_ton": 3588.9
-    }
-   ]
-  },
-  {
-   "month": "2023-11",
-   "hs": "040221",
-   "name": "전지분유 (무가당)",
-   "category": "분유",
-   "import_ton": 657.8,
-   "import_kusd": 2715.3,
-   "usd_per_ton": 4128.2,
-   "subs": [
-    {
-     "code": "기타",
-     "name": "기타",
-     "import_ton": 0.0,
-     "usd_per_ton": null
-    },
-    {
-     "code": "전지분유",
-     "name": "전지분유",
-     "import_ton": 657.8,
-     "usd_per_ton": 4128.1
     }
    ]
   },
@@ -3375,35 +3295,6 @@
    ]
   },
   {
-   "month": "2023-11",
-   "hs": "190110",
-   "name": "조제분유 (영유아용 조제식료품)",
-   "category": "분유",
-   "import_ton": 474.2,
-   "import_kusd": 9132.1,
-   "usd_per_ton": 19259.6,
-   "subs": [
-    {
-     "code": "기타",
-     "name": "기타",
-     "import_ton": 1.2,
-     "usd_per_ton": 22965.6
-    },
-    {
-     "code": "오트밀의 것",
-     "name": "오트밀의 것",
-     "import_ton": 0.9,
-     "usd_per_ton": null
-    },
-    {
-     "code": "조제 분유",
-     "name": "조제 분유",
-     "import_ton": 472.0,
-     "usd_per_ton": 19272.0
-    }
-   ]
-  },
-  {
    "month": "2023-12",
    "hs": "190110",
    "name": "조제분유 (영유아용 조제식료품)",
@@ -4419,29 +4310,6 @@
    ]
   },
   {
-   "month": "2023-11",
-   "hs": "040410",
-   "name": "유장·유장분말 (대용유 원료)",
-   "category": "유청·대용유 원료",
-   "import_ton": 643.8,
-   "import_kusd": 360.1,
-   "usd_per_ton": 559.4,
-   "subs": [
-    {
-     "code": "기타",
-     "name": "기타",
-     "import_ton": 1.0,
-     "usd_per_ton": 10500.0
-    },
-    {
-     "code": "사료용",
-     "name": "사료용",
-     "import_ton": 642.8,
-     "usd_per_ton": 543.9
-    }
-   ]
-  },
-  {
    "month": "2023-12",
    "hs": "040410",
    "name": "유장·유장분말 (대용유 원료)",
@@ -5247,23 +5115,6 @@
    ]
   },
   {
-   "month": "2023-11",
-   "hs": "040510",
-   "name": "버터",
-   "category": "버터·치즈",
-   "import_ton": 1978.0,
-   "import_kusd": 14183.9,
-   "usd_per_ton": 7171.0,
-   "subs": [
-    {
-     "code": "버터",
-     "name": "버터",
-     "import_ton": 1978.0,
-     "usd_per_ton": 7171.0
-    }
-   ]
-  },
-  {
    "month": "2023-12",
    "hs": "040510",
    "name": "버터",
@@ -5855,41 +5706,6 @@
      "name": "버터",
      "import_ton": 3350.2,
      "usd_per_ton": 7002.1
-    }
-   ]
-  },
-  {
-   "month": "2023-11",
-   "hs": "040610",
-   "name": "신선치즈 (모차렐라 등)",
-   "category": "버터·치즈",
-   "import_ton": 16817.7,
-   "import_kusd": 75654.4,
-   "usd_per_ton": 4498.5,
-   "subs": [
-    {
-     "code": "기타",
-     "name": "기타",
-     "import_ton": 391.3,
-     "usd_per_ton": 6817.4
-    },
-    {
-     "code": "모차렐라 치즈(Mozzarella cheese)",
-     "name": "모차렐라 치즈(Mozzarella cheese)",
-     "import_ton": 14592.9,
-     "usd_per_ton": 4372.8
-    },
-    {
-     "code": "커드(curd)",
-     "name": "커드(curd)",
-     "import_ton": 157.6,
-     "usd_per_ton": 3831.1
-    },
-    {
-     "code": "크림 치즈",
-     "name": "크림 치즈",
-     "import_ton": 1675.9,
-     "usd_per_ton": 5114.3
     }
    ]
   },
@@ -7109,47 +6925,6 @@
      "name": "크림 치즈",
      "import_ton": 1956.0,
      "usd_per_ton": 4684.0
-    }
-   ]
-  },
-  {
-   "month": "2023-11",
-   "hs": "040690",
-   "name": "기타 치즈 (체다·고다 등)",
-   "category": "버터·치즈",
-   "import_ton": 2920.2,
-   "import_kusd": 16585.6,
-   "usd_per_ton": 5679.6,
-   "subs": [
-    {
-     "code": "기타",
-     "name": "기타",
-     "import_ton": 441.7,
-     "usd_per_ton": 7587.9
-    },
-    {
-     "code": "에멘탈 치즈(Emmental cheese)",
-     "name": "에멘탈 치즈(Emmental cheese)",
-     "import_ton": 77.1,
-     "usd_per_ton": 7279.5
-    },
-    {
-     "code": "체더 치즈(Cheddar cheese)",
-     "name": "체더 치즈(Cheddar cheese)",
-     "import_ton": 1482.8,
-     "usd_per_ton": 5292.8
-    },
-    {
-     "code": "카망베르 치즈(Camembert cheese)",
-     "name": "카망베르 치즈(Camembert cheese)",
-     "import_ton": 12.5,
-     "usd_per_ton": 12092.9
-    },
-    {
-     "code": "하우다 치즈(Gouda cheese)",
-     "name": "하우다 치즈(Gouda cheese)",
-     "import_ton": 906.1,
-     "usd_per_ton": 5158.1
     }
    ]
   },
@@ -8589,5 +8364,5 @@
    ]
   }
  ],
- "collected_at": "2026-11-30 11:36 KST"
+ "collected_at": "2026-12-01 12:29 KST"
 }

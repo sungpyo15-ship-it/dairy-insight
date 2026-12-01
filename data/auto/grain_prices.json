@@ -7,12 +7,6 @@
  "published": "Updated on November 03, 2026",
  "records": [
   {
-   "month": "2021-10",
-   "item": "Maize",
-   "name": "옥수수",
-   "usd_per_ton": 239.6
-  },
-  {
    "month": "2021-11",
    "item": "Maize",
    "name": "옥수수",
@@ -371,12 +365,6 @@
    "item": "Maize",
    "name": "옥수수",
    "usd_per_ton": 226.5
-  },
-  {
-   "month": "2021-10",
-   "item": "Soybean meal",
-   "name": "대두박",
-   "usd_per_ton": 451.0
   },
   {
    "month": "2021-11",
@@ -739,12 +727,6 @@
    "usd_per_ton": 453.0
   },
   {
-   "month": "2021-10",
-   "item": "Soybeans",
-   "name": "대두",
-   "usd_per_ton": 552.0
-  },
-  {
    "month": "2021-11",
    "item": "Soybeans",
    "name": "대두",
@@ -1103,12 +1085,6 @@
    "item": "Soybeans",
    "name": "대두",
    "usd_per_ton": 515.0
-  },
-  {
-   "month": "2021-10",
-   "item": "Wheat, US HRW",
-   "name": "밀 (미국 HRW)",
-   "usd_per_ton": 354.7
   },
   {
    "month": "2021-11",
@@ -1471,5 +1447,5 @@
    "usd_per_ton": 317.0
   }
  ],
- "collected_at": "2026-11-30 11:32 KST"
+ "collected_at": "2026-12-01 12:25 KST"
 }

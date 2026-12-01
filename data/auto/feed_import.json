@@ -41,23 +41,6 @@
  },
  "records": [
   {
-   "month": "2023-11",
-   "hs": "230320",
-   "name": "비트펄프",
-   "category": "단미·부산물",
-   "import_ton": 17523.6,
-   "import_kusd": 5767.0,
-   "usd_per_ton": 329.1,
-   "subs": [
-    {
-     "code": "비트펄프(beet-pulp), 버개스(bagasse)와 그 밖의 설탕을 제조할 때 생기는 웨이스트(waste)",
-     "name": "비트펄프(beet-pulp), 버개스(bagasse)와 그 밖의 설탕을 제조할 때 생기는 웨이스트(waste)",
-     "import_ton": 17523.6,
-     "usd_per_ton": 329.1
-    }
-   ]
-  },
-  {
    "month": "2023-12",
    "hs": "230320",
    "name": "비트펄프",
@@ -649,29 +632,6 @@
      "name": "비트펄프(beet-pulp), 버개스(bagasse)와 그 밖의 설탕을 제조할 때 생기는 웨이스트(waste)",
      "import_ton": 4632.0,
      "usd_per_ton": 334.0
-    }
-   ]
-  },
-  {
-   "month": "2023-11",
-   "hs": "120729",
-   "name": "면실 (통면실)",
-   "category": "단미·부산물",
-   "import_ton": 13235.0,
-   "import_kusd": 4553.7,
-   "usd_per_ton": 344.1,
-   "subs": [
-    {
-     "code": "기타",
-     "name": "기타",
-     "import_ton": 579.2,
-     "usd_per_ton": 300.1
-    },
-    {
-     "code": "사료용",
-     "name": "사료용",
-     "import_ton": 12655.8,
-     "usd_per_ton": 346.1
     }
    ]
   },
@@ -1385,23 +1345,6 @@
    ]
   },
   {
-   "month": "2023-11",
-   "hs": "230610",
-   "name": "면실박",
-   "category": "단미·부산물",
-   "import_ton": 459.9,
-   "import_kusd": 229.5,
-   "usd_per_ton": 498.9,
-   "subs": [
-    {
-     "code": "목화씨에서 나온 것",
-     "name": "목화씨에서 나온 것",
-     "import_ton": 459.9,
-     "usd_per_ton": 498.9
-    }
-   ]
-  },
-  {
    "month": "2023-12",
    "hs": "230610",
    "name": "면실박",
@@ -1959,23 +1902,6 @@
      "name": "목화씨에서 나온 것",
      "import_ton": 10.0,
      "usd_per_ton": 2571.1
-    }
-   ]
-  },
-  {
-   "month": "2023-11",
-   "hs": "230400",
-   "name": "대두박",
-   "category": "단미·부산물",
-   "import_ton": 130591.4,
-   "import_kusd": 67384.9,
-   "usd_per_ton": 516.0,
-   "subs": [
-    {
-     "code": "대두유를 추출할 때 얻는 오일 케이크와 고체 형태의 유박[잘게 부순 것인지 또는 펠릿(pellet) 모양인지에 상관없다]",
-     "name": "대두유를 추출할 때 얻는 오일 케이크와 고체 형태의 유박[잘게 부순 것인지 또는 펠릿(pellet) 모양인지에 상관없다]",
-     "import_ton": 130591.4,
-     "usd_per_ton": 516.0
     }
    ]
   },
@@ -2847,23 +2773,6 @@
    ]
   },
   {
-   "month": "2023-11",
-   "hs": "230330",
-   "name": "DDGS (주정박·양조박)",
-   "category": "단미·부산물",
-   "import_ton": 91705.1,
-   "import_kusd": 25804.0,
-   "usd_per_ton": 281.4,
-   "subs": [
-    {
-     "code": "사료용",
-     "name": "사료용",
-     "import_ton": 91705.1,
-     "usd_per_ton": 281.4
-    }
-   ]
-  },
-  {
    "month": "2023-12",
    "hs": "230330",
    "name": "DDGS (주정박·양조박)",
@@ -3549,23 +3458,6 @@
    ]
   },
   {
-   "month": "2023-11",
-   "hs": "230310",
-   "name": "옥수수 글루텐피드 (전분박)",
-   "category": "단미·부산물",
-   "import_ton": 83205.6,
-   "import_kusd": 22496.3,
-   "usd_per_ton": 270.4,
-   "subs": [
-    {
-     "code": "전분박과 이와 유사한 박(residue)류",
-     "name": "전분박과 이와 유사한 박(residue)류",
-     "import_ton": 83205.6,
-     "usd_per_ton": 270.4
-    }
-   ]
-  },
-  {
    "month": "2023-12",
    "hs": "230310",
    "name": "옥수수 글루텐피드 (전분박)",
@@ -4157,23 +4049,6 @@
      "name": "전분박과 이와 유사한 박(residue)류",
      "import_ton": 107653.6,
      "usd_per_ton": 176.4
-    }
-   ]
-  },
-  {
-   "month": "2023-11",
-   "hs": "230230",
-   "name": "밀기울",
-   "category": "단미·부산물",
-   "import_ton": 2260.8,
-   "import_kusd": 616.6,
-   "usd_per_ton": 272.7,
-   "subs": [
-    {
-     "code": "밀에서 나온 것",
-     "name": "밀에서 나온 것",
-     "import_ton": 2260.8,
-     "usd_per_ton": 272.7
     }
    ]
   },
@@ -4773,23 +4648,6 @@
    ]
   },
   {
-   "month": "2023-11",
-   "hs": "230660",
-   "name": "팜박",
-   "category": "단미·부산물",
-   "import_ton": 87943.6,
-   "import_kusd": 15574.8,
-   "usd_per_ton": 177.1,
-   "subs": [
-    {
-     "code": "팜 너트(palm nut)나 핵(核)에서 나온 것",
-     "name": "팜 너트(palm nut)나 핵(核)에서 나온 것",
-     "import_ton": 87943.6,
-     "usd_per_ton": 177.1
-    }
-   ]
-  },
-  {
    "month": "2023-12",
    "hs": "230660",
    "name": "팜박",
@@ -5381,35 +5239,6 @@
      "name": "팜 너트(palm nut)나 핵(核)에서 나온 것",
      "import_ton": 89942.4,
      "usd_per_ton": 187.5
-    }
-   ]
-  },
-  {
-   "month": "2023-11",
-   "hs": "100590",
-   "name": "사료용 옥수수",
-   "category": "단미·부산물",
-   "import_ton": 1089485.4,
-   "import_kusd": 289323.1,
-   "usd_per_ton": 265.6,
-   "subs": [
-    {
-     "code": "기타",
-     "name": "기타",
-     "import_ton": 193748.5,
-     "usd_per_ton": 276.0
-    },
-    {
-     "code": "사료용",
-     "name": "사료용",
-     "import_ton": 894986.3,
-     "usd_per_ton": 262.7
-    },
-    {
-     "code": "팝콘용",
-     "name": "팝콘용",
-     "import_ton": 750.7,
-     "usd_per_ton": 987.9
     }
    ]
   },
@@ -6429,5 +6258,5 @@
    ]
   }
  ],
- "collected_at": "2026-11-30 11:38 KST"
+ "collected_at": "2026-12-01 12:30 KST"
 }
