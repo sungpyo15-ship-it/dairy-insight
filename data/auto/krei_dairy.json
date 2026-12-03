@@ -3,11 +3,13 @@
  "title": "KREI 축산관측 젖소 (원유 수급·사육·산지가격·배합사료·도축)",
  "source": "한국농촌경제연구원 농업관측센터 「축산관측 젖소」 (원유 수급표 원자료: 낙농진흥회)",
  "source_url": "https://www.aglook.kr/main/uObserveMonth/OVR0000000016",
- "latest_issue": "축산관측 젖소 2026년 09월호",
- "latest_issue_url": "https://www.aglook.kr/main/uObserveMonth/OVR0000000016/download/8755/ORGTEXT_FILE",
+ "latest_issue": "축산관측 젖소 2026년 12월호",
+ "latest_issue_url": "https://www.aglook.kr/main/uObserveMonth/OVR0000000016/download/8803/ORGTEXT_FILE",
  "method": "PDF 300dpi OCR(Tesseract) · 표는 합계·재고 연결 검증 통과분만 반영",
  "warnings": [
-  "산지가격 판독 불가로 제외: 초산우"
+  "supply: 수요 합계 불일치 0",
+  "feed: 배합사료 생산량 분기를 찾지 못했습니다",
+  "산지가격 판독 불가로 제외: 분유떼기 암송아지, 초임만삭우, 초산우, 노폐우"
  ],
  "units": {
   "supply": "천 톤(원유 환산)",
@@ -80,6 +82,18 @@
    "head": 4225,
    "yoy_pct": 4.1,
    "issue": "2026-09"
+  },
+  {
+   "period": "2026-09",
+   "head": 4501,
+   "yoy_pct": -18.1,
+   "issue": "2026-12"
+  },
+  {
+   "period": "2026-10",
+   "head": 4354,
+   "yoy_pct": 0.2,
+   "issue": "2026-12"
   }
  ],
  "supply": [
@@ -159,7 +173,7 @@
    "over2": 241.0,
    "milking": 192.0,
    "births": 20.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2025-Q2",
@@ -169,7 +183,7 @@
    "over2": 238.0,
    "milking": 191.0,
    "births": 14.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2025-Q3",
@@ -179,17 +193,17 @@
    "over2": 241.0,
    "milking": 192.0,
    "births": 21.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2025-Q4",
    "total": 375.0,
-   "under1": 68.0,
-   "age1to2": 66.0,
+   "under1": 70.0,
+   "age1to2": 65.0,
    "over2": 240.0,
    "milking": 190.0,
-   "births": 21.0,
-   "issue": "2026-09"
+   "births": 23.0,
+   "issue": "2026-12"
   },
   {
    "period": "2026-Q1",
@@ -199,17 +213,27 @@
    "over2": 236.0,
    "milking": 189.0,
    "births": 20.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2026-Q2",
-   "total": 365.0,
+   "total": 363.0,
    "under1": 68.0,
-   "age1to2": 65.0,
-   "over2": 232.0,
+   "age1to2": 64.0,
+   "over2": 231.0,
    "milking": 187.0,
-   "births": 13.0,
-   "issue": "2026-09"
+   "births": 14.0,
+   "issue": "2026-12"
+  },
+  {
+   "period": "2026-Q3",
+   "total": 362.0,
+   "under1": 67.0,
+   "age1to2": 64.0,
+   "over2": 231.0,
+   "milking": 184.0,
+   "births": 19.0,
+   "issue": "2026-12"
   }
  ],
  "prices": [
@@ -338,5 +362,5 @@
    "issue": "2026-09"
   }
  ],
- "collected_at": "2026-12-02 12:43 KST"
+ "collected_at": "2026-12-03 12:57 KST"
 }

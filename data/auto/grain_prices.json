@@ -4,7 +4,7 @@
  "source": "World Bank Commodity Price Data (The Pink Sheet), CC BY 4.0",
  "source_url": "https://www.worldbank.org/en/research/commodity-markets",
  "file_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
- "published": "Updated on November 03, 2026",
+ "published": "Updated on December 02, 2026",
  "records": [
   {
    "month": "2021-11",
@@ -364,7 +364,13 @@
    "month": "2026-10",
    "item": "Maize",
    "name": "옥수수",
-   "usd_per_ton": 226.5
+   "usd_per_ton": 220.3
+  },
+  {
+   "month": "2026-11",
+   "item": "Maize",
+   "name": "옥수수",
+   "usd_per_ton": 211.8
   },
   {
    "month": "2021-11",
@@ -727,6 +733,12 @@
    "usd_per_ton": 453.0
   },
   {
+   "month": "2026-11",
+   "item": "Soybean meal",
+   "name": "대두박",
+   "usd_per_ton": 450.0
+  },
+  {
    "month": "2021-11",
    "item": "Soybeans",
    "name": "대두",
@@ -1087,6 +1099,12 @@
    "usd_per_ton": 515.0
   },
   {
+   "month": "2026-11",
+   "item": "Soybeans",
+   "name": "대두",
+   "usd_per_ton": 508.0
+  },
+  {
    "month": "2021-11",
    "item": "Wheat, US HRW",
    "name": "밀 (미국 HRW)",
@@ -1445,7 +1463,13 @@
    "item": "Wheat, US HRW",
    "name": "밀 (미국 HRW)",
    "usd_per_ton": 317.0
+  },
+  {
+   "month": "2026-11",
+   "item": "Wheat, US HRW",
+   "name": "밀 (미국 HRW)",
+   "usd_per_ton": 281.0
   }
  ],
- "collected_at": "2026-12-02 12:43 KST"
+ "collected_at": "2026-12-03 12:56 KST"
 }
