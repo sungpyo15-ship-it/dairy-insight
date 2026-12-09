@@ -457,6 +457,19 @@
    "price": 12790.0
   },
   {
+   "month": "2026-11",
+   "breed": "육우",
+   "sex": "거세",
+   "count": 4353.0,
+   "live": 768.0,
+   "weight": 434.0,
+   "fat": 8.0,
+   "rea": 74.0,
+   "yield_index": 61.0,
+   "marbling": 2.0,
+   "price": 12819.0
+  },
+  {
    "month": "2024-01",
    "breed": "육우",
    "sex": "수",
@@ -897,6 +910,19 @@
    "yield_index": 64.0,
    "marbling": 1.0,
    "price": 9321.0
+  },
+  {
+   "month": "2026-11",
+   "breed": "육우",
+   "sex": "수",
+   "count": 66.0,
+   "live": 808.0,
+   "weight": 456.0,
+   "fat": 3.0,
+   "rea": 80.0,
+   "yield_index": 65.0,
+   "marbling": 1.0,
+   "price": 9538.0
   },
   {
    "month": "2024-01",
@@ -1341,6 +1367,19 @@
    "price": 11263.0
   },
   {
+   "month": "2026-11",
+   "breed": "육우",
+   "sex": "암",
+   "count": 672.0,
+   "live": 647.0,
+   "weight": 348.0,
+   "fat": 6.0,
+   "rea": 69.0,
+   "yield_index": 62.0,
+   "marbling": 1.0,
+   "price": 11367.0
+  },
+  {
    "month": "2024-01",
    "breed": "젖소",
    "sex": "암",
@@ -1770,6 +1809,19 @@
    "price": 9022.0
   },
   {
+   "month": "2026-11",
+   "breed": "젖소",
+   "sex": "암",
+   "count": 1711.0,
+   "live": 706.0,
+   "weight": 355.0,
+   "fat": 4.0,
+   "rea": 64.0,
+   "yield_index": 62.0,
+   "marbling": 1.0,
+   "price": 8912.0
+  },
+  {
    "month": "2026-08",
    "breed": "젖소",
    "sex": "전체",
@@ -1783,5 +1835,5 @@
    "price": 8790.0
   }
  ],
- "collected_at": "2026-12-08 11:33 KST"
+ "collected_at": "2026-12-09 20:43 KST"
 }
