@@ -14,6 +14,7 @@
 세계은행 원자재 가격(Pink Sheet)은 인증키 없이 수집한다.
 """
 import datetime as dt
+import glob
 import html
 import http.cookiejar
 import json
@@ -26,6 +27,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 import io
+import ssl
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,13 +69,25 @@ def num(s):
         return None
 
 
+# TLS: 기본 신뢰 저장소 + 서버가 빠뜨리는 중간 인증서(검증은 그대로 유지).
+#   aglook.kr(KREI)는 2026-12 인증서 교체 후 엉뚱한 중간 인증서를 보내 일반 프로그램의 검증이 실패한다.
+#   DigiCert 공식 배포 중간 인증서를 추가하면 DigiCert Global Root G2까지 정상 검증된다.
+SSL_CTX = ssl.create_default_context()
+for _pem in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "certs", "*.pem")):
+    SSL_CTX.load_verify_locations(cafile=_pem)
+
+
+def https_opener(*handlers):
+    return urllib.request.build_opener(urllib.request.HTTPSHandler(context=SSL_CTX), *handlers)
+
+
 def http_get(url, opener=None, data=None, headers=None, timeout=90, tries=3):
     """일시적 연결 끊김에 대비해 최대 3회 시도 (5초, 15초 간격)."""
     import time
     for attempt in range(tries):
         try:
             req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
-            with (opener or urllib.request.build_opener()).open(req, timeout=timeout) as r:
+            with (opener or https_opener()).open(req, timeout=timeout) as r:
                 return r.read().decode("utf-8", "replace")
         except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
             if isinstance(e, urllib.error.HTTPError) and e.code < 500:
@@ -117,7 +131,7 @@ def collect_mtrace():
     params["reqCellCnt"] = str(len(months) * 8 * len(BREED) * len(SEX))
 
     cj = http.cookiejar.CookieJar()
-    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+    op = https_opener(urllib.request.HTTPCookieProcessor(cj))
     http_get(MTRACE_URL, op)
     body = urllib.parse.urlencode(params).encode()
     raw = http_get("https://mtrace.go.kr/statHtml/html.do", op, data=body, headers={
@@ -448,7 +462,7 @@ def collect_worldbank():
         raise RuntimeError("월간 자료 파일 링크를 찾지 못했습니다")
     url = m.group(0)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=180) as r:
+    with urllib.request.urlopen(req, timeout=180, context=SSL_CTX) as r:
         data = r.read()
     rows = read_xlsx_sheet(data, "Monthly Prices")
     updated = next((v for r in rows[:6] for v in r.values() if str(v).startswith("Updated")), "")
@@ -534,7 +548,7 @@ def collect_fred_hay():
 # ---------------------------------------------------------------------------
 def download_bytes(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=180) as r:
+    with urllib.request.urlopen(req, timeout=180, context=SSL_CTX) as r:
         return r.read()
 
 

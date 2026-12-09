@@ -6,17 +6,19 @@
  "latest_issue": "축산관측 젖소 2026년 12월호",
  "latest_issue_url": "https://www.aglook.kr/main/uObserveMonth/OVR0000000016/download/8803/ORGTEXT_FILE",
  "method": "PDF 300dpi OCR(Tesseract) · 표는 합계·재고 연결 검증 통과분만 반영",
+ "parser_version": 2,
  "warnings": [
-  "supply: 수요 합계 불일치 0",
-  "feed: 배합사료 생산량 분기를 찾지 못했습니다",
-  "산지가격 판독 불가로 제외: 분유떼기 암송아지, 초임만삭우, 초산우, 노폐우"
+  "feed: 이번 호는 1~N월 누계 형식이라 분기 생산량이 없음 (이전 값 유지)",
+  "분기 평균 산지가격 없음/판독 불가: 분유떼기 암송아지, 초임만삭우, 초산우, 노폐우"
  ],
  "units": {
   "supply": "천 톤(원유 환산)",
   "herd": "천 마리",
   "prices": "원/마리",
+  "prices_monthly": "원/마리",
   "feed": "천 톤",
-  "slaughter": "마리"
+  "slaughter": "마리",
+  "feed_price": "원/kg"
  },
  "feed": [
   {
@@ -106,7 +108,7 @@
    "consumption": 1016.0,
    "export": 33.0,
    "stock": 138.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2025-Q2",
@@ -117,7 +119,7 @@
    "consumption": 1026.0,
    "export": 31.0,
    "stock": 164.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2025-Q3",
@@ -128,7 +130,7 @@
    "consumption": 1193.0,
    "export": 30.0,
    "stock": 129.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2025-Q4",
@@ -139,7 +141,7 @@
    "consumption": 1023.0,
    "export": 33.0,
    "stock": 90.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2026-Q1",
@@ -150,7 +152,7 @@
    "consumption": 1062.0,
    "export": 24.0,
    "stock": 144.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2026-Q2",
@@ -161,7 +163,18 @@
    "consumption": 1128.0,
    "export": 18.0,
    "stock": 149.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
+  },
+  {
+   "period": "2026-Q3",
+   "carryover": 149.0,
+   "production": 465.0,
+   "import": 700.0,
+   "supply_total": 1314.0,
+   "consumption": 1175.0,
+   "export": 16.0,
+   "stock": 122.0,
+   "issue": "2026-12"
   }
  ],
  "herd": [
@@ -294,6 +307,92 @@
    "issue": "2026-09"
   }
  ],
+ "prices_monthly": [
+  {
+   "period": "2026-07",
+   "item": "calf_female",
+   "name": "분유떼기 암송아지",
+   "won": 220000,
+   "issue": "2026-09"
+  },
+  {
+   "period": "2026-10",
+   "item": "calf_female",
+   "name": "분유떼기 암송아지",
+   "won": 226000,
+   "issue": "2026-12"
+  },
+  {
+   "period": "2026-04",
+   "item": "cull_cow",
+   "name": "노폐우",
+   "won": 1503000,
+   "issue": "2026-06"
+  },
+  {
+   "period": "2026-07",
+   "item": "cull_cow",
+   "name": "노폐우",
+   "won": 1569000,
+   "issue": "2026-09"
+  },
+  {
+   "period": "2026-10",
+   "item": "cull_cow",
+   "name": "노폐우",
+   "won": 1560000,
+   "issue": "2026-12"
+  },
+  {
+   "period": "2026-04",
+   "item": "first_calver",
+   "name": "초산우",
+   "won": 3653000,
+   "issue": "2026-06"
+  },
+  {
+   "period": "2026-07",
+   "item": "first_calver",
+   "name": "초산우",
+   "won": 3628000,
+   "issue": "2026-09"
+  },
+  {
+   "period": "2026-10",
+   "item": "first_calver",
+   "name": "초산우",
+   "won": 3731000,
+   "issue": "2026-12"
+  },
+  {
+   "period": "2026-04",
+   "item": "heifer_springer",
+   "name": "초임만삭우",
+   "won": 3525000,
+   "issue": "2026-06"
+  },
+  {
+   "period": "2026-10",
+   "item": "heifer_springer",
+   "name": "초임만삭우",
+   "won": 3608000,
+   "issue": "2026-12"
+  }
+ ],
+ "feed_price": [
+  {
+   "period": "2026-10",
+   "kind": "month",
+   "won_per_kg": 657,
+   "issue": "2026-12"
+  },
+  {
+   "period": "2026-Q3",
+   "kind": "quarter",
+   "won_per_kg": 651,
+   "issue": "2026-12"
+  }
+ ],
  "records": [
   {
    "period": "2025-Q1",
@@ -304,7 +403,7 @@
    "consumption": 1016.0,
    "export": 33.0,
    "stock": 138.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2025-Q2",
@@ -315,7 +414,7 @@
    "consumption": 1026.0,
    "export": 31.0,
    "stock": 164.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2025-Q3",
@@ -326,7 +425,7 @@
    "consumption": 1193.0,
    "export": 30.0,
    "stock": 129.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2025-Q4",
@@ -337,7 +436,7 @@
    "consumption": 1023.0,
    "export": 33.0,
    "stock": 90.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2026-Q1",
@@ -348,7 +447,7 @@
    "consumption": 1062.0,
    "export": 24.0,
    "stock": 144.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
   },
   {
    "period": "2026-Q2",
@@ -359,8 +458,19 @@
    "consumption": 1128.0,
    "export": 18.0,
    "stock": 149.0,
-   "issue": "2026-09"
+   "issue": "2026-12"
+  },
+  {
+   "period": "2026-Q3",
+   "carryover": 149.0,
+   "production": 465.0,
+   "import": 700.0,
+   "supply_total": 1314.0,
+   "consumption": 1175.0,
+   "export": 16.0,
+   "stock": 122.0,
+   "issue": "2026-12"
   }
  ],
- "collected_at": "2026-12-03 12:57 KST"
+ "collected_at": "2026-12-09 20:42 KST"
 }

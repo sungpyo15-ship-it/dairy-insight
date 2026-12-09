@@ -162,6 +162,20 @@ function fromKrei(d) {
     out.push({ ...base, id: 'krei_price_' + it, group: '젖소 산지가격', name: `${rs[0].name} 산지가격 (분기 평균)`, unit: '원/마리',
       series: rs.map((r) => ({ t: qToMonth(r.period), v: r.won })) });
   });
+  // 월 산지가격: 보고서마다 최신 월 1개씩 실려 호가 쌓일수록 늘어남
+  const pm = d.prices_monthly || [];
+  [...new Set(pm.map((r) => r.item))].forEach((it) => {
+    const rs = pm.filter((r) => r.item === it);
+    out.push({ ...base, cycle: '월간', id: 'krei_mprice_' + it, group: '젖소 산지가격', name: `${rs[0].name} 산지가격 (월)`, unit: '원/마리',
+      note: `보고서마다 최신 월 가격이 실려 분기마다 늘어남 · ${base.note}`, series: rs.map((r) => ({ t: r.period, v: r.won })) });
+  });
+  // 젖소용 배합사료 공장도 가격 (원/kg)
+  const fp = d.feed_price || [];
+  const fq = fp.filter((r) => r.kind === 'quarter'), fmn = fp.filter((r) => r.kind === 'month');
+  if (fq.length) out.push({ ...base, id: 'krei_feedprice_q', group: '배합사료', name: '젖소용 배합사료 공장도 가격 (분기 평균)', unit: '원/kg',
+    series: fq.map((r) => ({ t: qToMonth(r.period), v: r.won_per_kg })) });
+  if (fmn.length) out.push({ ...base, cycle: '월간', id: 'krei_feedprice_m', group: '배합사료', name: '젖소용 배합사료 공장도 가격 (월)', unit: '원/kg',
+    series: fmn.map((r) => ({ t: r.period, v: r.won_per_kg })) });
   return out.filter((i) => i.series.length);
 }
 
@@ -271,14 +285,14 @@ const SECTIONS = {
   cattle: { title: '젖소·가축', lead: '젖소 사육 규모, 도축, 시세와 산지가격, 목장 수익성', subs: [
     { id: 'c-herd', title: '젖소 사육·도축', desc: '사육 마릿수·착유우·송아지 생산(분기), 도축 마릿수(월)', groups: ['젖소 사육'] },
     { id: 'c-farm', title: '젖소 농장 규모', desc: '농장 수·마릿수(이력제), 농장당 평균, 100두 이상 비중 (분기, KOSIS)', groups: ['젖소 농장'] },
-    { id: 'c-price', title: '젖소 산지가격', desc: '분유떼기 암송아지·초임만삭우·초산우·노폐우 (분기 평균)', groups: ['젖소 산지가격', '가축'] },
+    { id: 'c-price', title: '젖소 산지가격', desc: '분유떼기 암송아지·초임만삭우·초산우·노폐우 (분기 평균·월)', groups: ['젖소 산지가격', '가축'] },
     { id: 'c-carcass', title: '젖소 도체 시세', desc: '암소 경락단가·판정두수·도체중 (월)', groups: ['젖소 도체'] },
     { id: 'c-profit', title: '목장 수익성', desc: '젖소 두당 총수입·생산비·소득·순수익 (연간, 농축산물생산비조사)', groups: ['목장 수익성'] },
     { id: 'c-cost', title: '젖소 생산비', desc: '두당 사육비와 사료비 구성 (연간)', groups: ['생산비'] },
     { id: 'c-beef', title: '육우', desc: '육우 거세우 경락단가·판정두수·도체중 (월)', groups: ['육우'] },
   ] },
   feed: { title: '사료·조사료', lead: '배합사료 생산, 조사료·단미 원료 수입원가, 국제 곡물과 환율', subs: [
-    { id: 'f-mixed', title: '배합사료 생산', desc: '젖소용·착유우용·송아지용 (분기)', groups: ['배합사료'] },
+    { id: 'f-mixed', title: '배합사료', desc: '젖소용 배합사료 생산량(분기)과 공장도 가격', groups: ['배합사료'] },
     { id: 'f-forage', title: '조사료 수입', desc: '건초류·곡물 짚·알팔파 펠릿 수입량·단가·원화 수입원가', groups: ['조사료'] },
     { id: 'f-byprod', title: '단미·부산물 원료 수입', desc: '비트펄프·면실·대두박·DDGS 등 원화 수입원가 (관세청 신고가 × 환율, 관세·내륙운송 제외)', groups: ['단미·부산물'] },
     { id: 'f-ushay', title: '해외 조사료', desc: '미국 알팔파·기타 건초 생산자물가지수', groups: ['해외 조사료'] },
@@ -341,7 +355,7 @@ async function load() {
 
 // ---- 카드 -----------------------------------------------------------------
 const tLabel = (i, t) => (i.cycle === '분기' ? `${t.slice(0, 4)}년 ${Math.ceil(+t.slice(5, 7) / 3)}분기` : i.cycle === '연간' ? `${t}년` : t);
-const digits = (i, v) => ((i.unit === '원' && Math.abs(v) < 10000) || (i.unit === '원/kg' && Math.abs(v) < 1000) || ['만원/두', '%'].includes(i.unit) || (i.unit === '마리' && Math.abs(v) < 1000 && v % 1) ? 1 : 0);
+const digits = (i, v) => ((i.unit === '원' && Math.abs(v) < 10000) || (i.unit === '원/kg' && Math.abs(v) < 1000 && v % 1 !== 0) || ['만원/두', '%'].includes(i.unit) || (i.unit === '마리' && Math.abs(v) < 1000 && v % 1) ? 1 : 0);
 
 function change(s) {
   if (s.length < 2) return null;
