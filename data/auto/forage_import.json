@@ -638,6 +638,23 @@
    ]
   },
   {
+   "month": "2026-11",
+   "hs": "121410",
+   "name": "알팔파 밀·펠릿",
+   "category": "조사료",
+   "import_ton": 2351.9,
+   "import_kusd": 548.3,
+   "usd_per_ton": 233.1,
+   "subs": [
+    {
+     "code": "사료용",
+     "name": "사료용",
+     "import_ton": 2351.9,
+     "usd_per_ton": 233.1
+    }
+   ]
+  },
+  {
    "month": "2023-12",
    "hs": "121490",
    "name": "건초류 (알팔파·티머시·연맥 건초 등)",
@@ -1293,7 +1310,7 @@
    "name": "건초류 (알팔파·티머시·연맥 건초 등)",
    "category": "조사료",
    "import_ton": 160943.9,
-   "import_kusd": 52061.2,
+   "import_kusd": 52061.3,
    "usd_per_ton": 323.5,
    "subs": [
     {
@@ -1316,7 +1333,7 @@
    "name": "건초류 (알팔파·티머시·연맥 건초 등)",
    "category": "조사료",
    "import_ton": 125818.5,
-   "import_kusd": 40405.5,
+   "import_kusd": 40406.6,
    "usd_per_ton": 321.1,
    "subs": [
     {
@@ -1445,6 +1462,29 @@
      "name": "사료용",
      "import_ton": 13370.1,
      "usd_per_ton": 384.1
+    }
+   ]
+  },
+  {
+   "month": "2026-11",
+   "hs": "121490",
+   "name": "건초류 (알팔파·티머시·연맥 건초 등)",
+   "category": "조사료",
+   "import_ton": 136032.7,
+   "import_kusd": 44250.9,
+   "usd_per_ton": 325.3,
+   "subs": [
+    {
+     "code": "기타",
+     "name": "기타",
+     "import_ton": 115035.0,
+     "usd_per_ton": 314.2
+    },
+    {
+     "code": "사료용",
+     "name": "사료용",
+     "import_ton": 20997.7,
+     "usd_per_ton": 385.9
     }
    ]
   },
@@ -2042,7 +2082,24 @@
      "usd_per_ton": 215.1
     }
    ]
+  },
+  {
+   "month": "2026-11",
+   "hs": "121300",
+   "name": "곡물 짚 (볏짚·밀짚 등)",
+   "category": "조사료",
+   "import_ton": 26043.1,
+   "import_kusd": 5494.6,
+   "usd_per_ton": 211.0,
+   "subs": [
+    {
+     "code": "곡물의 짚과 껍질[조제하지 않은 것으로 한정하며, 절단하거나 잘게 부수거나 압착한 것인지 또는 펠릿(pellet) 모양인지에 상관없다]",
+     "name": "곡물의 짚과 껍질[조제하지 않은 것으로 한정하며, 절단하거나 잘게 부수거나 압착한 것인지 또는 펠릿(pellet) 모양인지에 상관없다]",
+     "import_ton": 26043.1,
+     "usd_per_ton": 211.0
+    }
+   ]
   }
  ],
- "collected_at": "2026-12-10 12:10 KST"
+ "collected_at": "2026-12-11 12:06 KST"
 }
