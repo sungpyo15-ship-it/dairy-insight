@@ -467,6 +467,7 @@ function renderTrend() {
   el.innerHTML = `<div class="tc-head"><b>${esc(shortName(i.name))} (${esc(i.unit)})</b><span>${esc(pts[0].t)} ~ ${esc(last.t)}</span></div>
     <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(i.name)} 최근 12개월">
       ${[0, 0.5, 1].map((f) => `<line x1="${p.l}" x2="${w - p.r}" y1="${p.t + f * (h - p.t - p.b)}" y2="${p.t + f * (h - p.t - p.b)}" stroke="var(--line)" stroke-dasharray="4 6"/>`).join('')}
+      <text class="wm" x="${w / 2}" y="${h / 2 + 8}" text-anchor="middle">dairydiary2026</text>
       <polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
       ${pts.map((q, k) => `<circle cx="${x(k)}" cy="${y(q.v)}" r="7" fill="var(--card)" stroke="var(--accent)" stroke-width="3.5"><title>${esc(q.t)}: ${fmt(q.v)} ${esc(i.unit)}</title></circle>`).join('')}
       ${pts.map((q, k) => (k % 2 === pts.length % 2 || k === pts.length - 1) ? `<text x="${x(k)}" y="${h - 8}" text-anchor="middle">${+q.t.slice(5)}월</text>` : '').join('')}
@@ -600,7 +601,7 @@ function yearChart(ind) {
     }
   });
   $('#sheetLegend').innerHTML = years.map((yr, yi) => `<span><i style="background:${colorOf(yi)}"></i>${yr}년</span>`).join('');
-  return `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="${esc(ind.name)} 연도별 추이">${svg}</svg>`;
+  return `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="${esc(ind.name)} 연도별 추이"><text class="wm" x="${(w + p.l) / 2}" y="${(ht - p.b + p.t) / 2 + 10}" text-anchor="middle">dairydiary2026</text>${svg}</svg>`;
 }
 
 // 연간 자료: 가로축 연도 추이
@@ -618,7 +619,7 @@ function trendChart(ind) {
   svg += `<polyline points="${pts.map((q, i) => `${x(i)},${y(q.v)}`).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>`;
   svg += pts.map((q, i) => `<circle cx="${x(i)}" cy="${y(q.v)}" r="5.5" fill="var(--brand)" stroke="var(--card)" stroke-width="2"><title>${esc(q.t)}: ${fmt(q.v, 1)} ${esc(ind.unit)}</title></circle>`).join('');
   $('#sheetLegend').innerHTML = `<span><i style="background:var(--brand)"></i>연도별 (‘${esc(String(pts[0].t).slice(2))}~‘${esc(String(pts[pts.length - 1].t).slice(2))})</span>`;
-  return `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="${esc(ind.name)} 연도별 추이">${svg}</svg>`;
+  return `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="${esc(ind.name)} 연도별 추이"><text class="wm" x="${(w + p.l) / 2}" y="${(ht - p.b + p.t) / 2 + 10}" text-anchor="middle">dairydiary2026</text>${svg}</svg>`;
 }
 
 // 분해 막대: 지역별·규모별·항목별 비교
