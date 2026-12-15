@@ -454,26 +454,56 @@ function renderReport() {
   el.onclick = () => openSheet(i);
 }
 
-// 시장 가격 흐름: 최근 12개월 선 그래프 (테라코타 선 + 속 빈 점)
+// 홈 '시장 흐름' 카드: 원유 수급 / 조사료 수입원가 / 사료 곡물 중 골라 보기 (테라코타 선 + 속 빈 점)
+const TREND_TABS = [
+  { key: 'supply', label: '원유 수급', link: '#m-supply', lines: [['krei_prod', '국내 생산', 'var(--accent)'], ['krei_cons', '국내 소비', '#5f8f76']],
+    cap: '원유 환산 천 톤 · 분기 · KREI 축산관측(원자료 낙농진흥회)' },
+  { key: 'forage', label: '조사료 수입원가', link: '#f-forage', lines: [['imp_k_121490', '건초류', 'var(--accent)']], fallback: [['imp_p_121490', '건초류 (USD/톤)', 'var(--accent)']],
+    cap: '관세청 신고가 × 환율 · 관세·운송비 제외' },
+  { key: 'grain', label: '사료 곡물', link: '#f-grain', lines: [['grain_krw_Soybean meal', '대두박', 'var(--accent)'], ['grain_krw_Maize', '옥수수', '#5f8f76']],
+    fallback: [['grain_Soybean meal', '대두박 (USD/톤)', 'var(--accent)'], ['grain_Maize', '옥수수 (USD/톤)', '#5f8f76']], cap: '세계은행 월평균 × 한국은행 환율' },
+];
+let trendTab = 'supply';
+const shortT = (i, t) => (i.cycle === '분기' ? `${t.slice(2, 4)}.${Math.ceil(+t.slice(5, 7) / 3)}Q` : `${+t.slice(5, 7)}월`);
+
 function renderTrend() {
-  const i = BY_ID.cow_price;
   const el = $('#homeTrend');
-  if (!i || i.series.length < 2) { el.hidden = true; return; }
-  const pts = i.series.slice(-12), w = 640, h = 230, p = { l: 18, r: 18, t: 22, b: 34 };
-  const vals = pts.map((q) => q.v), min = Math.min(...vals), max = Math.max(...vals), pad = (max - min) * 0.18 || 1;
-  const x = (k) => p.l + k / (pts.length - 1) * (w - p.l - p.r), y = (v) => p.t + (1 - (v - min + pad) / (max - min + pad * 2)) * (h - p.t - p.b);
-  const line = pts.map((q, k) => `${x(k)},${y(q.v)}`).join(' ');
-  const last = pts[pts.length - 1];
-  el.innerHTML = `<div class="tc-head"><b>${esc(shortName(i.name))} (${esc(i.unit)})</b><span>${esc(pts[0].t)} ~ ${esc(last.t)}</span></div>
-    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(i.name)} 최근 12개월">
+  const usable = TREND_TABS.map((tab) => {
+    let lines = tab.lines.map(([id, label, color]) => ({ i: BY_ID[id], label, color })).filter((l) => l.i && l.i.series.length > 1);
+    if (!lines.length && tab.fallback) lines = tab.fallback.map(([id, label, color]) => ({ i: BY_ID[id], label, color })).filter((l) => l.i && l.i.series.length > 1);
+    return { ...tab, lines };
+  }).filter((t) => t.lines.length);
+  if (!usable.length) { el.hidden = true; return; }
+  const tab = usable.find((t) => t.key === trendTab) || usable[0];
+  const base = tab.lines[0].i, n = base.cycle === '분기' ? 8 : 12;
+  const times = base.series.slice(-n).map((q) => q.t);
+  const lines = tab.lines.map((l) => ({ ...l, pts: times.map((t) => l.i.series.find((q) => q.t === t)?.v ?? null) }));
+  const vals = lines.flatMap((l) => l.pts.filter((v) => v != null));
+  const w = 640, h = 240, p = { l: 38, r: 38, t: 22, b: 34 };
+  const min = Math.min(...vals), max = Math.max(...vals), pad = (max - min) * 0.18 || Math.abs(max) * 0.05 || 1;
+  const x = (k) => p.l + (times.length === 1 ? 0.5 : k / (times.length - 1)) * (w - p.l - p.r);
+  const y = (v) => p.t + (1 - (v - min + pad) / (max - min + pad * 2)) * (h - p.t - p.b);
+  const unit = base.unit;
+  const svgLines = lines.map((l) => {
+    const seg = l.pts.map((v, k) => (v == null ? null : `${x(k)},${y(v)}`)).filter(Boolean).join(' ');
+    return `<polyline points="${seg}" fill="none" stroke="${l.color}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>` +
+      l.pts.map((v, k) => (v == null ? '' : `<circle cx="${x(k)}" cy="${y(v)}" r="6.5" fill="var(--card)" stroke="${l.color}" stroke-width="3.5"><title>${esc(l.label)} ${esc(times[k])}: ${fmt(v, digits(l.i, v))} ${esc(unit)}</title></circle>`)).join('');
+  }).join('');
+  const step = times.length > 8 ? 2 : 1;
+  const latest = lines.map((l) => { const v = l.pts[l.pts.length - 1]; return v == null ? '' : `${esc(l.label)} <b>${fmt(v, digits(l.i, v))}</b>`; }).filter(Boolean).join(' · ');
+  el.innerHTML = `<div class="trend-tabs" role="tablist">${usable.map((t) => `<button role="tab" data-trend="${t.key}" class="${t.key === tab.key ? 'on' : ''}">${esc(t.label)}</button>`).join('')}</div>
+    <div class="tc-head"><b>${esc(tab.label)} <small>(${esc(unit)})</small></b><span>${esc(tLabel(base, times[0]))} ~ ${esc(tLabel(base, times[times.length - 1]))}</span></div>
+    ${lines.length > 1 ? `<div class="legend">${lines.map((l) => `<span><i style="background:${l.color}"></i>${esc(l.label)}</span>`).join('')}</div>` : ''}
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(tab.label)} 흐름">
       ${[0, 0.5, 1].map((f) => `<line x1="${p.l}" x2="${w - p.r}" y1="${p.t + f * (h - p.t - p.b)}" y2="${p.t + f * (h - p.t - p.b)}" stroke="var(--line)" stroke-dasharray="4 6"/>`).join('')}
       <text class="wm" x="${w / 2}" y="${h / 2 + 8}" text-anchor="middle">dairydiary2026</text>
-      <polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-      ${pts.map((q, k) => `<circle cx="${x(k)}" cy="${y(q.v)}" r="7" fill="var(--card)" stroke="var(--accent)" stroke-width="3.5"><title>${esc(q.t)}: ${fmt(q.v)} ${esc(i.unit)}</title></circle>`).join('')}
-      ${pts.map((q, k) => (k % 2 === pts.length % 2 || k === pts.length - 1) ? `<text x="${x(k)}" y="${h - 8}" text-anchor="middle">${+q.t.slice(5)}월</text>` : '').join('')}
+      ${svgLines}
+      ${times.map((t, k) => ((times.length - 1 - k) % step === 0 ? `<text x="${x(k)}" y="${h - 8}" text-anchor="middle">${esc(shortT(base, t))}</text>` : '')).join('')}
     </svg>
-    <p class="tc-cap">최신 값 ${fmt(last.v)}${esc(i.unit)} · 연도별 비교는 젖소·가축 탭에서 확인</p>`;
-  el.onclick = () => openSheet(i);
+    <p class="tc-cap">최신 ${latest} ${esc(unit)} · ${esc(tab.cap)}</p>`;
+  $('#trendMore').href = tab.link;
+  el.querySelectorAll('[data-trend]').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); trendTab = b.dataset.trend; renderTrend(); }; });
+  el.onclick = (e) => { if (!e.target.closest('[data-trend]')) openSheet(tab.lines[0].i); };
 }
 
 function renderHome() {
