@@ -572,3 +572,12 @@ svg .wm { fill: var(--muted); opacity: .13; font-family: ui-rounded, "Arial Roun
 .tc-head small { font-size: 12px; font-weight: 600; color: var(--muted); }
 .trend-card .legend { margin: 6px 0 0; }
 .tc-cap b { color: var(--text); }
+
+/* 인스타그램: 실제 아이콘 + 작은 크기 */
+.ig-glyph { width: 18px; height: 18px; flex: none; display: block; }
+.team-sig { display: inline-flex; align-items: center; gap: 5px; }
+.team-sig .ig-glyph { width: 17px; height: 17px; }
+.ig-btn { display: none; }
+.ig-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; font-weight: 750; color: var(--text); text-decoration: none; }
+.ig-link .ig-glyph { width: 20px; height: 20px; }
+@media (max-width: 340px) { .team-sig span { display: none; } }
