@@ -309,7 +309,7 @@ const LIVE_LINKS = {
 const GRAIN_LIVE = { Maize: 'agricultural/Ccv1', Soybeans: 'agricultural/Scv1', 'Soybean meal': 'agricultural/SMcv1', 'Wheat, US HRW': 'agricultural/Wcv1' };
 
 // 홈 '핵심 지표' (있는 것만 순서대로 표시)
-const HOME_KPIS = ['krei_milking', 'kosis_profit_net', 'cow_price', 'krei_mprice_cull_cow', 'krei_feedprice_m',
+const HOME_KPIS = ['krei_milking', 'kosis_profit_net', 'kosis_cost_feed', 'krei_mprice_cull_cow', 'krei_feedprice_m',
   'imp_k_121490', 'grain_krw_Maize', 'kosis_farms'];
 
 let BY_ID = {};
@@ -437,7 +437,7 @@ function kpiTile(i) {
 
 // 대표 리포트 카드 (짙은 녹색): 원유 국내 생산량, 전년 같은 기간 대비
 function renderReport() {
-  const i = BY_ID.krei_prod || BY_ID.cow_price;
+  const i = BY_ID.krei_prod || BY_ID.krei_milking;
   if (!i || !i.series.length) return;
   const last = i.series[i.series.length - 1];
   const prevYear = `${+last.t.slice(0, 4) - 1}${last.t.slice(4)}`;
