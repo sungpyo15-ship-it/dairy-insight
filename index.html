@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1f6f5c">
+  <meta name="theme-color" content="#f5f4f0">
   <meta name="description" content="DAIRY DIARY — 공식 통계로 매일 기록하는 낙농 시장 일지: 원유 수급, 젖소 사육·시세, 사료·조사료 가격">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -17,27 +17,66 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand"><img src="icons/icon-192.png" alt="" width="28" height="28"><span>DAIRY <b>DIARY</b></span></div>
-    <button class="install" id="installBtn" hidden>＋ 앱 설치</button>
+    <a class="brand" href="#home" aria-label="DAIRY DIARY 홈">
+      <img class="brand-mark" src="icons/icon-192.png" alt="" width="40" height="40">
+      <span class="brand-word"><b>DAIRY</b><span>DIARY <i>APP</i></span></span>
+    </a>
+    <div class="top-actions">
+      <span class="data-pill"><i></i>공식 데이터</span>
+      <button class="round-btn install" id="installBtn" hidden aria-label="앱 설치" title="앱 설치">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
   </header>
 
   <main>
     <!-- 홈 -->
     <section class="view active" id="view-home" data-title="홈">
       <div class="hero">
-        <p class="eyebrow">DAIRY DIARY · 낙농 시장 일지</p>
-        <p class="diary-date" id="diaryDate"></p>
-        <h1>오늘의 낙농 시장을<br>한 장에 기록합니다</h1>
-        <p class="hero-sub">원유 수급부터 젖소 시세, 사료와 조사료 가격까지 공식 통계를 매일 모아 정리해요.</p>
-        <p class="stamp" id="stamp"></p>
+        <div class="hero-copy">
+          <p class="eyebrow"><i></i>NATIONAL DAIRY MARKET</p>
+          <p class="diary-date" id="diaryDate"></p>
+          <h1>오늘의 낙농 시장,<br><em>한 장에 기록</em></h1>
+          <p class="hero-sub">원유 수급부터 젖소 시세, 사료·조사료 가격까지 공식 통계를 매일 모아 정리해요.</p>
+        </div>
+        <svg class="hero-art" viewBox="0 0 220 170" aria-hidden="true">
+          <ellipse cx="112" cy="158" rx="96" ry="8" fill="#e9e2d6"/>
+          <rect x="34" y="20" width="128" height="122" rx="12" fill="#fffdf9" stroke="#cdbfae" stroke-width="2.5"/>
+          <rect x="34" y="20" width="20" height="122" rx="10" fill="#efe6d9"/>
+          <g fill="#3f5a4f"><rect x="27" y="40" width="16" height="6" rx="3"/><rect x="27" y="62" width="16" height="6" rx="3"/><rect x="27" y="84" width="16" height="6" rx="3"/><rect x="27" y="106" width="16" height="6" rx="3"/></g>
+          <rect x="138" y="20" width="12" height="30" fill="#b8554d"/><path d="M138 50l6-6 6 6z" fill="#fffdf9"/>
+          <text x="66" y="44" font-size="8" font-weight="800" fill="#8c9a84" letter-spacing="1.2">DAIRY DIARY</text>
+          <rect x="66" y="54" width="40" height="22" rx="5" fill="#e8efe9"/><text x="72" y="69" font-size="11" font-weight="800" fill="#3f5a4f">원유</text>
+          <rect x="112" y="54" width="40" height="22" rx="5" fill="#f6e9e4"/><text x="117" y="69" font-size="11" font-weight="800" fill="#b8554d">2026</text>
+          <path d="M68 122l18-12 16 6 18-16 26-8" fill="none" stroke="#5f8f76" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M68 128l18-6 16 2 18-8 26-2" fill="none" stroke="#c9826f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+          <g fill="#fffdf9" stroke="#5f8f76" stroke-width="2.5"><circle cx="86" cy="110" r="3.5"/><circle cx="120" cy="100" r="3.5"/><circle cx="146" cy="92" r="3.5"/></g>
+          <path d="M184 78c9 11 14 18 14 26a14 14 0 0 1-28 0c0-8 5-15 14-26z" fill="#fffdf9" stroke="#5f8f76" stroke-width="2.5"/>
+          <path d="M178 104a6 6 0 0 0 6 6" fill="none" stroke="#9fc1ad" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="176" y="22" width="34" height="26" rx="7" fill="#fffdf9" stroke="#d9cdbd" stroke-width="2"/>
+          <path d="M193 35v-8a8 8 0 1 1-8 8z" fill="#c9826f"/><path d="M193 35h8a8 8 0 0 1-8 8z" fill="#8fb39d"/>
+        </svg>
       </div>
 
-      <h2 class="sec-title">오늘의 핵심 기록</h2>
-      <p class="sec-desc">카드를 누르면 연도별 추이와 최근 값을 볼 수 있어요.</p>
+      <article class="report-card" id="reportCard" hidden></article>
+
+      <div class="sec-row"><h2 class="sec-title">오늘의 핵심 기록</h2><span class="sec-note">공식 발표값</span></div>
       <div class="kpi-grid" id="homeKpis"></div>
 
-      <h2 class="sec-title">목차</h2>
+      <div class="sec-row"><h2 class="sec-title">시장 가격 흐름</h2><a class="more-link" href="#c-carcass">자세히 보기 →</a></div>
+      <article class="trend-card" id="homeTrend"></article>
+
+      <div class="sec-row"><h2 class="sec-title">목차</h2></div>
       <div class="toc-grid" id="homeToc"></div>
+
+      <footer class="sig-card">
+        <img src="icons/icon-192.png" alt="" width="34" height="34">
+        <div>
+          <p class="sig-kicker">DAIRY DIARY · 낙농 시장 일지</p>
+          <p class="sig-stamp" id="stamp"></p>
+          <p class="sig-note">원자료의 권리는 각 제공기관에 있습니다. 각 지표의 공식 발표 주기가 달라 마지막 수집 시점이 다를 수 있습니다.</p>
+        </div>
+      </footer>
     </section>
 
     <!-- 데이터 섹션 3개는 app.js가 채움 -->
@@ -156,11 +195,11 @@
   </div>
 
   <nav class="tabs" aria-label="메뉴">
-    <button data-view="home" class="active"><span class="ti">⌂</span>홈</button>
-    <button data-view="milk"><span class="ti">◎</span>원유·유제품</button>
-    <button data-view="cattle"><span class="ti">◈</span>젖소·가축</button>
-    <button data-view="feed"><span class="ti">❖</span>사료·조사료</button>
-    <button data-view="more"><span class="ti">≡</span>더보기</button>
+    <button data-view="home" class="active"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg></span>홈</button>
+    <button data-view="milk"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3.5c3.6 4.6 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.4-6.4 6-11z"/><path d="M9.2 15.2a2.8 2.8 0 0 0 2.8 2.8"/></svg></span>원유·유제품</button>
+    <button data-view="cattle"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 7v5.5c0 4.2-3 7.2-7 8.5-4-1.3-7-4.3-7-8.5V7z"/><circle cx="12" cy="10.5" r="2"/></svg></span>젖소·가축</button>
+    <button data-view="feed"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 21V10"/><path d="M12 14c-4.2 0-6.2-2.1-6.2-6.3 4.2 0 6.2 2.1 6.2 6.3z"/><path d="M12 11.5c0-4.2 2-6.3 6.2-6.3 0 4.2-2 6.3-6.2 6.3z"/></svg></span>사료·조사료</button>
+    <button data-view="more"><span class="ti"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span>더보기</button>
   </nav>
 
   <script src="app.js"></script>

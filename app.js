@@ -4,7 +4,7 @@ const $ = (s) => document.querySelector(s);
 const fmt = (n, d = 0) => (n == null || isNaN(n)) ? '—'
   : Number(n).toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const YEAR_COLORS = ['#9aa7a2', '#d08b5b', '#1f6f5c', '#3b6fb6', '#b5476a'];
+const YEAR_COLORS = ['#cfc8bb', '#d5b174', '#8fb39d', '#4f7d6a', '#b8554d']; // 팀 공통 팔레트: 최신 연도는 테라코타
 
 let INDICATORS = [];
 
@@ -309,8 +309,8 @@ const LIVE_LINKS = {
 const GRAIN_LIVE = { Maize: 'agricultural/Ccv1', Soybeans: 'agricultural/Scv1', 'Soybean meal': 'agricultural/SMcv1', 'Wheat, US HRW': 'agricultural/Wcv1' };
 
 // 홈 '핵심 지표' (있는 것만 순서대로 표시)
-const HOME_KPIS = ['krei_prod', 'krei_milking', 'kosis_profit_net', 'cow_price', 'krei_price_cull_cow', 'krei_feed_total',
-  'imp_k_121490', 'grain_krw_Maize'];
+const HOME_KPIS = ['krei_milking', 'kosis_profit_net', 'cow_price', 'krei_mprice_cull_cow', 'krei_feedprice_m',
+  'imp_k_121490', 'grain_krw_Maize', 'kosis_farms'];
 
 let BY_ID = {};
 
@@ -346,7 +346,7 @@ async function load() {
   // 일지 첫 줄: 오늘 날짜(한국 시간)
   const kst = (o) => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', ...o }).format(new Date());
   $('#diaryDate').textContent = `${kst({ year: 'numeric', month: 'long', day: 'numeric' })} (${kst({ weekday: 'short' })})`;
-  $('#stamp').textContent = status?.checked_at ? `마지막 자료 점검 ${status.checked_at} · 매일 자동 갱신` : '';
+  $('#stamp').textContent = status?.checked_at ? `통계 갱신 · ${status.checked_at} · 매일 자동 갱신` : '';
   renderHome();
   Object.keys(SECTIONS).forEach(renderSection);
   renderTables(kosis); renderHealth(status); renderBriefs(briefs || []);
@@ -369,7 +369,7 @@ function sparkline(s) {
   if (h.length < 2) return '';
   const w = 200, ht = 36, min = Math.min(...h), max = Math.max(...h), r = max - min || 1;
   const pts = h.map((v, i) => `${(i / (h.length - 1)) * w},${ht - 3 - ((v - min) / r) * (ht - 6)}`).join(' ');
-  return `<svg viewBox="0 0 ${w} ${ht}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--brand)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+  return `<svg viewBox="0 0 ${w} ${ht}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
 }
 
 function card(i, { showGroup = false } = {}) {
@@ -415,20 +415,69 @@ function tileValue(i, v) {
   if (/^원\//.test(i.unit) && Math.abs(v) >= 100000) return [fmt(v / 10000, 1), '만' + i.unit];
   return [fmt(v, digits(i, v)), i.unit];
 }
+// 팀 공통 선 아이콘 (분야별)
+const ICONS = {
+  milk: '<path d="M12 3.5c3.6 4.6 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.4-6.4 6-11z"/><path d="M9.2 15.2a2.8 2.8 0 0 0 2.8 2.8"/>',
+  cattle: '<path d="M12 3.5 19 7v5.5c0 4.2-3 7.2-7 8.5-4-1.3-7-4.3-7-8.5V7z"/><circle cx="12" cy="10.5" r="2"/>',
+  feed: '<path d="M12 21V10"/><path d="M12 14c-4.2 0-6.2-2.1-6.2-6.3 4.2 0 6.2 2.1 6.2 6.3z"/><path d="M12 11.5c0-4.2 2-6.3 6.2-6.3 0 4.2-2 6.3-6.2 6.3z"/>',
+  macro: '<path d="M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+};
+const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.macro}</svg>`;
+
 function kpiTile(i) {
-  const last = i.series[i.series.length - 1], c = change(i.series), [tag, cls] = sectionOf(i);
+  const last = i.series[i.series.length - 1], c = change(i.series), [, cls] = sectionOf(i);
   const [val, unit] = tileValue(i, last.v);
   return `<button class="card kpi kpi-${cls}" data-id="${esc(i.id)}">
-    <span class="kpi-top"><span class="kpi-tag">${esc(tag)}</span><span class="kpi-when">${esc(tLabel(i, last.t))}</span></span>
+    <span class="kpi-ico">${icon(cls)}</span>
     <span class="kpi-name">${esc(shortName(i.name))}</span>
     <span class="kpi-val">${val}<small>${esc(unit)}</small></span>
-    ${c ? `<span class="kpi-chg ${c.cls}">${c.arrow} ${c.pct >= 0 ? '+' : ''}${fmt(c.pct, 1)}%</span>` : '<span class="kpi-chg flat">비교 없음</span>'}
-    ${sparkArea(i.series, i.id)}
+    <span class="kpi-sub">${esc(tLabel(i, last.t))}${c ? ` · <b class="${c.cls}">${c.arrow} ${c.pct >= 0 ? '+' : ''}${fmt(c.pct, 1)}%</b>` : ''}</span>
   </button>`;
 }
 
+// 대표 리포트 카드 (짙은 녹색): 원유 국내 생산량, 전년 같은 기간 대비
+function renderReport() {
+  const i = BY_ID.krei_prod || BY_ID.cow_price;
+  if (!i || !i.series.length) return;
+  const last = i.series[i.series.length - 1];
+  const prevYear = `${+last.t.slice(0, 4) - 1}${last.t.slice(4)}`;
+  const py = i.series.find((p) => p.t === prevYear);
+  const yoy = py ? (last.v - py.v) / py.v * 100 : null;
+  const [val, unit] = tileValue(i, last.v);
+  const el = $('#reportCard');
+  el.innerHTML = `<div class="rc-head"><span>전국 낙농 시장 리포트</span><span class="rc-pill">${esc(tLabel(i, last.t))}</span></div>
+    <p class="rc-label">${esc(shortName(i.name))}</p>
+    <p class="rc-val">${val}<small>${esc(unit)}</small></p>
+    <div class="rc-foot"><span>전년 같은 기간 대비</span><b>${yoy == null ? '—' : `${yoy >= 0 ? '+' : ''}${fmt(yoy, 1)}%`}</b></div>
+    <span class="rc-glyph" aria-hidden="true">乳</span>`;
+  el.dataset.id = i.id; el.hidden = false;
+  el.onclick = () => openSheet(i);
+}
+
+// 시장 가격 흐름: 최근 12개월 선 그래프 (테라코타 선 + 속 빈 점)
+function renderTrend() {
+  const i = BY_ID.cow_price;
+  const el = $('#homeTrend');
+  if (!i || i.series.length < 2) { el.hidden = true; return; }
+  const pts = i.series.slice(-12), w = 640, h = 230, p = { l: 18, r: 18, t: 22, b: 34 };
+  const vals = pts.map((q) => q.v), min = Math.min(...vals), max = Math.max(...vals), pad = (max - min) * 0.18 || 1;
+  const x = (k) => p.l + k / (pts.length - 1) * (w - p.l - p.r), y = (v) => p.t + (1 - (v - min + pad) / (max - min + pad * 2)) * (h - p.t - p.b);
+  const line = pts.map((q, k) => `${x(k)},${y(q.v)}`).join(' ');
+  const last = pts[pts.length - 1];
+  el.innerHTML = `<div class="tc-head"><b>${esc(shortName(i.name))} (${esc(i.unit)})</b><span>${esc(pts[0].t)} ~ ${esc(last.t)}</span></div>
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(i.name)} 최근 12개월">
+      ${[0, 0.5, 1].map((f) => `<line x1="${p.l}" x2="${w - p.r}" y1="${p.t + f * (h - p.t - p.b)}" y2="${p.t + f * (h - p.t - p.b)}" stroke="var(--line)" stroke-dasharray="4 6"/>`).join('')}
+      <polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      ${pts.map((q, k) => `<circle cx="${x(k)}" cy="${y(q.v)}" r="7" fill="var(--card)" stroke="var(--accent)" stroke-width="3.5"><title>${esc(q.t)}: ${fmt(q.v)} ${esc(i.unit)}</title></circle>`).join('')}
+      ${pts.map((q, k) => (k % 2 === pts.length % 2 || k === pts.length - 1) ? `<text x="${x(k)}" y="${h - 8}" text-anchor="middle">${+q.t.slice(5)}월</text>` : '').join('')}
+    </svg>
+    <p class="tc-cap">최신 값 ${fmt(last.v)}${esc(i.unit)} · 연도별 비교는 젖소·가축 탭에서 확인</p>`;
+  el.onclick = () => openSheet(i);
+}
+
 function renderHome() {
-  const kpis = HOME_KPIS.map((id) => BY_ID[id]).filter((i) => i && i.series.length);
+  renderReport(); renderTrend();
+  const kpis = HOME_KPIS.map((id) => BY_ID[id]).filter((i) => i && i.series.length && i.id !== 'krei_prod');
   $('#homeKpis').innerHTML = kpis.map(kpiTile).join('') || '<p class="hint">자료를 불러오는 중입니다.</p>';
   // 목차: 일기장 장(章) 카드 — 장 번호·분야 색, 소제목 바로가기 칩, 지표 수·최근 기록 시점
   const norm = (t) => (/^\d{4}$/.test(t) ? `${t}-12` : t); // 연간 자료는 그해 12월로 비교
@@ -566,7 +615,7 @@ function trendChart(ind) {
   let svg = [lo, lo + (hi - lo) / 3, lo + (hi - lo) * 2 / 3, hi].map((t) => `<line x1="${p.l}" x2="${w - p.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${p.l - 10}" y="${y(t) + 7}" text-anchor="end">${fmt(t, Math.abs(hi - lo) < 10 ? 1 : 0)}</text>`).join('');
   if (lo < 0 && hi > 0) svg += `<line x1="${p.l}" x2="${w - p.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--muted)" stroke-dasharray="6 6"/>`;
   svg += pts.map((q, i) => `<text x="${x(i)}" y="${ht - 10}" text-anchor="middle">${esc(String(q.t).slice(2))}</text>`).join('');
-  svg += `<polyline points="${pts.map((q, i) => `${x(i)},${y(q.v)}`).join(' ')}" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linejoin="round"/>`;
+  svg += `<polyline points="${pts.map((q, i) => `${x(i)},${y(q.v)}`).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>`;
   svg += pts.map((q, i) => `<circle cx="${x(i)}" cy="${y(q.v)}" r="5.5" fill="var(--brand)" stroke="var(--card)" stroke-width="2"><title>${esc(q.t)}: ${fmt(q.v, 1)} ${esc(ind.unit)}</title></circle>`).join('');
   $('#sheetLegend').innerHTML = `<span><i style="background:var(--brand)"></i>연도별 (‘${esc(String(pts[0].t).slice(2))}~‘${esc(String(pts[pts.length - 1].t).slice(2))})</span>`;
   return `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="${esc(ind.name)} 연도별 추이">${svg}</svg>`;
