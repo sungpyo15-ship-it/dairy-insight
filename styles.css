@@ -581,3 +581,13 @@ svg .wm { fill: var(--muted); opacity: .13; font-family: ui-rounded, "Arial Roun
 .ig-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; font-weight: 750; color: var(--text); text-decoration: none; }
 .ig-link .ig-glyph { width: 20px; height: 20px; }
 @media (max-width: 340px) { .team-sig span { display: none; } }
+
+/* 인스타그램 DM 상담 신청 */
+.dm-steps { margin: 4px 0 12px; padding-left: 20px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.form .wide { grid-column: 1 / -1; }
+.form textarea, .dm-result textarea { font: inherit; font-size: 15px; padding: 10px 12px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; resize: vertical; width: 100%; }
+.ig-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.ig-submit .ig-glyph { width: 22px; height: 22px; }
+.dm-result p { margin: 0 0 8px; }
+.dm-result textarea { font-size: 13px; line-height: 1.5; background: var(--card); }
+.dm-result .ghost { text-decoration: none; display: inline-flex; align-items: center; }

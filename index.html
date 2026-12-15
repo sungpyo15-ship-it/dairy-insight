@@ -111,10 +111,14 @@
       <section class="block" id="contact">
         <h2 class="sec-title">농장 컨설팅 신청</h2>
         <div class="panel">
-          <p class="hint">검정성적·사료 급여표를 기반으로 개선안을 드립니다.</p>
+          <p class="hint">검정성적·사료 급여표를 기반으로 개선안을 드립니다. 신청은 <b>인스타그램 @dairydiary2026 DM</b>으로 받습니다.</p>
+          <ol class="dm-steps">
+            <li>아래 내용을 적고 <b>[인스타 DM으로 신청]</b>을 누르면 신청 내용이 복사되고 DM 창이 열립니다.</li>
+            <li>DM 입력창을 길게 눌러 <b>붙여넣기</b> 후 보내 주세요.</li>
+          </ol>
           <form id="leadForm" class="form">
             <label>농장명 <input name="farm" required></label>
-            <label>지역 <input name="region"></label>
+            <label>지역 <input name="region" placeholder="예: 경기 이천"></label>
             <label>착유두수 <input name="heads" type="number" inputmode="numeric"></label>
             <label>관심 분야
               <select name="topic">
@@ -123,13 +127,23 @@
                 <option>사료비 절감</option>
                 <option>송아지·육성우</option>
                 <option>기능성 첨가제</option>
+                <option>쿼터·유대 정산</option>
               </select>
             </label>
-            <label>연락처 <input name="phone" type="tel" required></label>
-            <label class="check"><input type="checkbox" name="agree" required> 개인정보 수집·이용(상담 목적, 1년 보관)에 동의합니다</label>
-            <button type="submit" class="primary">상담 신청</button>
+            <label class="wide">문의 내용 <textarea name="msg" rows="3" placeholder="예: 체세포가 30만을 넘어요. 사료 조정 상담 받고 싶습니다."></textarea></label>
+            <label>연락처 (선택) <input name="phone" type="tel" placeholder="DM 답장으로 충분하면 비워 두세요"></label>
+            <label class="check"><input type="checkbox" name="withCalc" checked> 유대·IOFC 계산기 결과(현재 vs 목표)도 함께 보내기</label>
+            <p class="hint tiny wide">입력 내용은 이 앱에 저장되지 않으며, 직접 인스타그램 DM으로 보낼 때만 전달됩니다. 연락처는 상담 회신에만 사용합니다.</p>
+            <button type="submit" class="primary ig-submit"><svg class="ig-glyph" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg3" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#igg3)"/><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.4" cy="7.6" r="1" fill="#fff"/></svg>인스타 DM으로 신청</button>
           </form>
-          <div class="result" id="leadResult" hidden></div>
+          <div class="result dm-result" id="leadResult" hidden>
+            <p id="leadMsg"></p>
+            <textarea id="leadText" rows="8" readonly></textarea>
+            <div class="feed-actions">
+              <button type="button" class="ghost strong" id="leadCopy">다시 복사</button>
+              <a class="ghost" href="https://ig.me/m/dairydiary2026" target="_blank" rel="noopener">DM 창 열기 ↗</a>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -943,7 +943,7 @@ function renderCalc() {
   <div class="panel calc">
     <h3 class="calc-h">③ 결과</h3>
     <div id="calcOut"></div>
-    <a class="cta" href="#contact">이 결과로 컨설팅 상담 신청 →</a>
+    <a class="cta" href="#contact">이 결과로 인스타 DM 상담 신청 →</a>
   </div>
 
   <details class="panel calc"><summary>사료 급여표로 사료비 계산하기</summary>
@@ -1096,18 +1096,55 @@ document.addEventListener('click', (e) => {
 function openDetails(prefix) { document.querySelectorAll('#calcApp details').forEach((d) => { if (d.querySelector('summary').textContent.startsWith(prefix)) d.open = true; }); }
 renderCalc();
 
-// ---- 상담 신청 (서버 미연동 — 운영 시 구글폼/CRM 연결) --------------------
+// ---- 상담 신청: 인스타그램 @dairydiary2026 DM으로 보내기 ------------------------
+// 인스타그램 DM 링크는 메시지 미리 채우기를 지원하지 않아, 신청 내용을 복사한 뒤 DM 창을 연다.
+// 앱은 신청 내용을 저장하지 않는다.
+const IG_DM_URL = 'https://ig.me/m/dairydiary2026';
+function calcSummary() {
+  try {
+    const A = scenario(CS.cur), B = scenario(CS.tgt), c = CS.common, m = (x) => `${fmt(x * 365 / 10000)}만원`;
+    return ['[계산기 결과 · 현재 → 목표]',
+      `납유처 ${c.buyer} · 쿼터 ${fmt(c.quota)}L`,
+      `착유 ${fmt(CS.cur.heads)} → ${fmt(CS.tgt.heads)}두 · 두당 ${fmt(CS.cur.yield, 1)} → ${fmt(CS.tgt.yield, 1)}L`,
+      `유지방 ${CS.cur.fat} → ${CS.tgt.fat}% · 유단백 ${CS.cur.protein} → ${CS.tgt.protein}% · 체세포 ${fmt(CS.cur.scc)} → ${fmt(CS.tgt.scc)}천`,
+      `두당 사료비 ${fmt(CS.cur.feed)} → ${fmt(CS.tgt.feed)}원/일`,
+      `평균 유대 ${fmt(A.avg, 1)} → ${fmt(B.avg, 1)}원/L · 유사비 ${fmt(A.feedRatio, 1)} → ${fmt(B.feedRatio, 1)}%`,
+      `IOFC 연 ${m(A.iofc)} → ${m(B.iofc)} (차이 ${m(B.iofc - A.iofc)})`].join('\n');
+  } catch (_) { return ''; }
+}
+function leadText(d) {
+  const lines = ['[DAIRY DIARY 컨설팅 신청]', `농장명: ${d.farm}`];
+  if (d.region) lines.push(`지역: ${d.region}`);
+  if (d.heads) lines.push(`착유두수: ${d.heads}두`);
+  lines.push(`관심 분야: ${d.topic}`);
+  if (d.msg) lines.push(`문의: ${d.msg.trim()}`);
+  if (d.phone) lines.push(`연락처: ${d.phone}`);
+  const calcTxt = d.withCalc ? calcSummary() : '';
+  return lines.join('\n') + (calcTxt ? `\n\n${calcTxt}` : '');
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (_) {
+    const ta = $('#leadText'); ta.focus(); ta.select();
+    try { return document.execCommand('copy'); } catch (__) { return false; }
+  }
+}
 $('#leadForm').onsubmit = (e) => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
-  try {
-    const arr = JSON.parse(localStorage.getItem('leads') || '[]');
-    arr.push({ ...d, at: new Date().toISOString() });
-    localStorage.setItem('leads', JSON.stringify(arr));
-  } catch (_) { /* 저장 불가 환경 무시 */ }
+  const text = leadText(d);
+  $('#leadText').value = text;
   $('#leadResult').hidden = false;
-  $('#leadResult').textContent = `${d.farm} 신청이 접수되었습니다(시제품: 서버 미연동, 기기에만 저장).`;
-  e.target.reset();
+  const copying = copyText(text);
+  window.open(IG_DM_URL, '_blank', 'noopener'); // 사용자 동작 안에서 바로 열어야 팝업 차단을 피함
+  copying.then((ok) => {
+    $('#leadMsg').innerHTML = ok
+      ? '✔ 신청 내용이 <b>복사</b>되었습니다. 열린 인스타그램 DM 입력창을 길게 눌러 <b>붙여넣기</b> 후 보내 주세요.'
+      : '아래 신청 내용을 길게 눌러 복사한 뒤, <b>DM 창 열기</b>를 눌러 붙여넣어 주세요.';
+  });
+};
+$('#leadCopy').onclick = async () => {
+  const ok = await copyText($('#leadText').value);
+  $('#leadMsg').innerHTML = ok ? '✔ 다시 복사했습니다. DM 입력창에 붙여넣어 주세요.' : '복사가 막혀 있습니다. 위 내용을 길게 눌러 직접 복사해 주세요.';
 };
 
 // ---- 화면 이동: 하단 탭 + 주소(#milk, #m-powder 등)로 이동 -----------------------
