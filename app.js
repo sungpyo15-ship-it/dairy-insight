@@ -479,15 +479,21 @@ function renderTrend() {
   const times = base.series.slice(-n).map((q) => q.t);
   const lines = tab.lines.map((l) => ({ ...l, pts: times.map((t) => l.i.series.find((q) => q.t === t)?.v ?? null) }));
   const vals = lines.flatMap((l) => l.pts.filter((v) => v != null));
-  const w = 640, h = 240, p = { l: 38, r: 38, t: 22, b: 34 };
+  const w = 640, h = 260, p = { l: 38, r: 38, t: 40, b: lines.length > 1 ? 62 : 40 };
   const min = Math.min(...vals), max = Math.max(...vals), pad = (max - min) * 0.18 || Math.abs(max) * 0.05 || 1;
   const x = (k) => p.l + (times.length === 1 ? 0.5 : k / (times.length - 1)) * (w - p.l - p.r);
   const y = (v) => p.t + (1 - (v - min + pad) / (max - min + pad * 2)) * (h - p.t - p.b);
   const unit = base.unit;
+  // 점마다 값 표시: 평균이 높은 선은 점 위, 낮은 선은 점 아래 (두 선 숫자가 겹치지 않게)
+  const avg = (l) => { const v = l.pts.filter((q) => q != null); return v.reduce((a, b) => a + b, 0) / v.length; };
+  const topAvg = Math.max(...lines.map(avg));
+  const lab = (l, v) => fmt(v, Math.abs(v) >= 100 ? 0 : digits(l.i, v) || (v % 1 ? 1 : 0));
   const svgLines = lines.map((l) => {
     const seg = l.pts.map((v, k) => (v == null ? null : `${x(k)},${y(v)}`)).filter(Boolean).join(' ');
+    const below = lines.length > 1 && avg(l) < topAvg;
     return `<polyline points="${seg}" fill="none" stroke="${l.color}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>` +
-      l.pts.map((v, k) => (v == null ? '' : `<circle cx="${x(k)}" cy="${y(v)}" r="6.5" fill="var(--card)" stroke="${l.color}" stroke-width="3.5"><title>${esc(l.label)} ${esc(times[k])}: ${fmt(v, digits(l.i, v))} ${esc(unit)}</title></circle>`)).join('');
+      l.pts.map((v, k) => (v == null ? '' : `<circle cx="${x(k)}" cy="${y(v)}" r="6.5" fill="var(--card)" stroke="${l.color}" stroke-width="3.5"><title>${esc(l.label)} ${esc(times[k])}: ${fmt(v, digits(l.i, v))} ${esc(unit)}</title></circle>` +
+        `<text class="pt-val" x="${x(k)}" y="${below ? y(v) + 30 : y(v) - 15}" text-anchor="middle" style="fill:${l.color}">${lab(l, v)}</text>`)).join('');
   }).join('');
   const step = times.length > 8 ? 2 : 1;
   const latest = lines.map((l) => { const v = l.pts[l.pts.length - 1]; return v == null ? '' : `${esc(l.label)} <b>${fmt(v, digits(l.i, v))}</b>`; }).filter(Boolean).join(' · ');

@@ -591,3 +591,5 @@ svg .wm { fill: var(--muted); opacity: .13; font-family: ui-rounded, "Arial Roun
 .dm-result p { margin: 0 0 8px; }
 .dm-result textarea { font-size: 13px; line-height: 1.5; background: var(--card); }
 .dm-result .ghost { text-decoration: none; display: inline-flex; align-items: center; }
+/* 시장 흐름: 점 위 값 표시 */
+.trend-card svg .pt-val { font-size: 17px; font-weight: 800; paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
